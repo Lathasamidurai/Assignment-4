@@ -1,0 +1,78 @@
+Show databases;
+Create database college_details;
+Use college;
+Create table college_details(
+Std_id int,
+Std_name varchar (40),
+Std_subject varchar(40),
+Std_mark int
+);
+Desc college_details;
+
+Insert into college_details values
+(101,'divay','operation research’,85),
+(102,'vijay','accounts',90),
+(103,'vinoth','financial management’,98),
+(104,'lavanya','income tax',88);
+
+Select * from college_details;
+
+Output
+Std_Id    Name               Subject                 Mark
+101       Divya             Income tax               85
+102       Vijay             Accounts                 90
+103       Vinoth            Financial management     98
+104       Lavanya           Income tax               88 
+105       Sakthi            Accounts                 80
+106       Nandhini          Financial management     82  
+
+#Groupby
+
+Select subject, sum(Mark) as total_marks from college_details group by subject;
+
+Output
+Subject                    Mark
+Income tax                 173
+Accounts                   170
+Financial management       180
+
+#highest, lowest & average marks
+
+Select MAX(Marks) as highest,
+MIN(Marks) as lowest,
+AVG(Marks) as average
+From college_details;
+
+Output
+Highest   Lowest    Average
+98         80        85
+
+Show databases;
+Create database food_details;
+Use food;
+Create table food_details(
+food_items varchar(30),
+food-category varchar(30),
+food-price decimal(10,2)
+);
+Desc food_details;
+
+Insert into food_details values
+('Dosa','Breakfast',50.00),
+('Burger','fastfood'90.00),
+('poori','Breakfast',40.00),
+('Biriyani','main course',180.00),
+('Pizza','Fastfood',299.00);
+
+Select * from food_details;
+
+#Count
+select Category Count(*) as total_items from food_details where food_price < 100 group by Category;
+Output
+category   Total items
+Breakfast       2
+fastfood        1
+
+
+
+
